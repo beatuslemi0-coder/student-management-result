@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMRS — Student Management & Result System</title>
+  <meta name="description" content="Student Management & Result System — Glassmorphic multi-role school platform">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/smrs-logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="mesh-bg" aria-hidden="true"></div>
+
+  <!-- ===================== AUTH GATE ===================== -->
+  <div id="authView">
+    <div class="auth-shell glass-strong">
+      <aside class="auth-brand">
+        <div class="auth-brand-top">
+          <div class="auth-logo-row">
+            <img src="assets/smrs-logo.svg" alt="SMRS logo">
+            <div>
+              <strong>SMRS</strong>
+              <span>Student Management &amp; Result System</span>
+            </div>
+          </div>
+          <h1 id="authBrandTitle">Modern school operations, refined.</h1>
+          <p id="authBrandLead">A unified platform for academic records, attendance, examinations, and fees — designed for Tanzanian schools.</p>
+          <div class="auth-features">
+            <div class="auth-feature">
+              <i>01</i>
+              <div><strong id="feat1t">Role-based workspaces</strong><span id="feat1d">Seven distinct portals with precise permissions.</span></div>
+            </div>
+            <div class="auth-feature">
+              <i>02</i>
+              <div><strong id="feat2t">Results pipeline</strong><span id="feat2d">Teacher → Head Teacher → Publish → Student/Parent.</span></div>
+            </div>
+            <div class="auth-feature">
+              <i>03</i>
+              <div><strong id="feat3t">Fees in TSh</strong><span id="feat3d">Record payments and track balances instantly.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="auth-brand-bottom">
+          <span>© 2026 SMRS</span>
+          <span>Prototype v2.0 · Tanzania</span>
+        </div>
+      </aside>
+
+      <section class="auth-panel">
+        <div class="auth-toolbar">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tabSignIn">Sign in</button>
+            <button type="button" class="auth-tab" id="tabRegister">Register school</button>
+          </div>
+          <div class="ctrl-group">
+            <button type="button" class="ctrl-btn active" data-lang-btn="en" title="English">EN</button>
+            <button type="button" class="ctrl-btn" data-lang-btn="sw" title="Kiswahili">SW</button>
+            <button type="button" class="ctrl-btn active" data-theme-btn="light" title="Light">☀</button>
+            <button type="button" class="ctrl-btn" data-theme-btn="dark" title="Dark">☾</button>
+          </div>
+        </div>
+
+        <!-- Sign in -->
+        <div id="signInPanel">
+          <h2 id="authWelcome">Welcome back</h2>
+          <p class="lead" id="authLead">Access your institutional workspace with role-based security.</p>
+
+          <form id="loginForm" autocomplete="on">
+            <div class="form-group">
+              <label class="form-label" id="labelEmail" for="loginEmail">Email address</label>
+              <input class="form-control" id="loginEmail" name="email" type="email" placeholder="you@school.ac.tz" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="labelPassword" for="loginPassword">Password</label>
+              <input class="form-control" id="loginPassword" name="password" type="password" placeholder="••••••••" required>
+            </div>
+            <button class="btn btn-primary btn-block" id="btnSignIn" type="submit">Sign in</button>
+          </form>
+
+          <div class="auth-divider"><span id="quickRolesLabel">Quick role demo</span></div>
+          <div class="role-grid" id="roleGrid"></div>
+        </div>
+
+        <!-- Register school -->
+        <div id="registerPanel" class="hidden">
+          <h2>Register a new school</h2>
+          <p class="lead">Submit an application for Super Administrator review and approval.</p>
+          <form id="registerForm">
+            <div class="form-group">
+              <label class="form-label" for="regSchoolName">School name</label>
+              <input class="form-control" id="regSchoolName" name="schoolName" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="regSchoolType">School type</label>
+                <select class="form-control" id="regSchoolType" name="schoolType">
+                  <option value="PRIMARY">Primary</option>
+                  <option value="SECONDARY" selected>Secondary</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regRegion">Region</label>
+                <input class="form-control" id="regRegion" name="region" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="regDistrict">District</label>
+                <input class="form-control" id="regDistrict" name="district" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regContact">Contact person</label>
+                <input class="form-control" id="regContact" name="contactPerson" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="regEmail">Email</label>
+                <input class="form-control" id="regEmail" name="email" type="email" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regPhone">Phone</label>
+                <input class="form-control" id="regPhone" name="phone" required>
+              </div>
+            </div>
+            <button class="btn btn-gold btn-block" id="btnSubmitReg" type="submit">Submit registration</button>
+          </form>
+        </div>
+
+        <p class="auth-footnote">Demo mode: any password works. Use quick roles to explore all seven workspaces.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div id="appView">
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img src="assets/smrs-logo.svg" alt="SMRS">
+          <div>
+            <strong>SMRS</strong>
+            <span id="sidebarRole">School Administrator</span>
+          </div>
+          <button class="btn-icon sidebar-close-btn" id="sidebarClose" style="margin-left:auto" aria-label="Close menu">✕</button>
+        </div>
+        <div class="sidebar-school">
+          <strong id="sidebarSchoolName">Mwanga Secondary School</strong>
+          <span id="sidebarSchoolLocation">Mbeya, Tanzania</span>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav" aria-label="Main"></nav>
+        <div class="sidebar-footer">
+          <div class="user-card">
+            <div class="user-avatar" id="sidebarUserAvatar">B</div>
+            <div class="user-details">
+              <strong id="sidebarUserName">Beatus Lemi</strong>
+              <span id="sidebarUserEmail">admin@smrs.com</span>
+            </div>
+          </div>
+          <button id="logoutBtn" class="logout-btn"><span>↪</span> <span id="logoutBtnLabel">Sign out</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="menuToggle" class="btn-icon menu-toggle" aria-label="Open menu">☰</button>
+            <div class="breadcrumb">
+              <span id="breadcrumbWorkspace">Workspace</span><b>/</b>
+              <strong id="breadcrumbTitle">Dashboard</strong>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <label class="top-search">
+              <span>⌕</span>
+              <input id="globalSearch" type="search" placeholder="Search this page...">
+            </label>
+            <div class="ctrl-group">
+              <button type="button" class="ctrl-btn" data-lang-btn="en">EN</button>
+              <button type="button" class="ctrl-btn" data-lang-btn="sw">SW</button>
+              <button type="button" class="ctrl-btn" data-theme-btn="light">☀</button>
+              <button type="button" class="ctrl-btn" data-theme-btn="dark">☾</button>
+            </div>
+            <div class="top-divider"></div>
+            <label class="role-switch-control">
+              <span id="previewRoleLabel">Preview role</span>
+              <select id="roleSwitcher"></select>
+            </label>
+          </div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <div class="page-kicker" id="pageKicker">SCHOOL OVERVIEW</div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle">Welcome back. Here is what is happening at your school today.</p>
+          </div>
+          <div class="page-heading-right">
+            <span class="date-pill"><span>◷</span><span id="currentDate"></span></span>
+          </div>
+        </section>
+
+        <section id="contentArea" class="content-area" aria-live="polite"></section>
+        <footer class="main-footer">
+          <span>© 2026 Student Management &amp; Result System</span>
+          <span>SMRS Prototype <b>v2.0</b></span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/workflows.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
