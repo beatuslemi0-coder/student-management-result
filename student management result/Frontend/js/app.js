@@ -420,6 +420,7 @@
     Store().setPrefs({ lang });
     applyPrefs();
     renderAuthStatic();
+    if (window.SMRS_LANDING) window.SMRS_LANDING.applyI18n();
     if (Auth().isAuthenticated()) {
       renderShell();
       renderPage();
@@ -453,6 +454,13 @@
     $("btnSignIn").textContent = t("signIn");
     $("quickRolesLabel").textContent = t("quickRoles");
     $("btnSubmitReg").textContent = t("submitRegistration");
+    const backHome = $("authBackHome");
+    if (backHome && window.SMRS_LANDING) {
+      const label = window.SMRS_LANDING.lt("lpBackHome");
+      const span = backHome.querySelector("span");
+      if (span) span.textContent = label;
+      else backHome.textContent = "← " + label;
+    }
 
     // Role chips
     const grid = $("roleGrid");
@@ -466,18 +474,69 @@
       .join("");
   }
 
-  function showAuth() {
+  function showLanding() {
+    if (window.SMRS_LANDING) window.SMRS_LANDING.show();
+    else {
+      $("authView").classList.add("hidden");
+      $("appView").classList.remove("active");
+    }
+  }
+
+  function showAuth(opts) {
+    opts = opts || {};
+    if (window.SMRS_LANDING) window.SMRS_LANDING.hide();
     $("authView").classList.remove("hidden");
     $("appView").classList.remove("active");
     renderAuthStatic();
+    // Optional: open register tab
+    if (opts.tab === "register") {
+      const tabReg = $("tabRegister");
+      const tabSign = $("tabSignIn");
+      const paneReg = $("registerPanel");
+      const paneSign = $("signInPanel");
+      if (tabReg && tabSign) {
+        tabReg.classList.add("active");
+        tabSign.classList.remove("active");
+      }
+      if (paneReg && paneSign) {
+        paneReg.classList.remove("hidden");
+        paneSign.classList.add("hidden");
+      }
+    } else {
+      const tabReg = $("tabRegister");
+      const tabSign = $("tabSignIn");
+      const paneReg = $("registerPanel");
+      const paneSign = $("signInPanel");
+      if (tabReg && tabSign) {
+        tabSign.classList.add("active");
+        tabReg.classList.remove("active");
+      }
+      if (paneReg && paneSign) {
+        paneSign.classList.remove("hidden");
+        paneReg.classList.add("hidden");
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   function showApp() {
+    if (window.SMRS_LANDING) window.SMRS_LANDING.hide();
     $("authView").classList.add("hidden");
     $("appView").classList.add("active");
     renderShell();
     renderPage();
   }
+
+  // Bridges for landing.js
+  window.SMRS_showAuth = showAuth;
+  window.SMRS_demoLogin = function (role) {
+    try {
+      Auth().loginWithRole(role);
+      showApp();
+    } catch (e) {
+      toast(e.message || "Login failed", "error");
+    }
+  };
 
   /* ---------- Shell ---------- */
   function session() {
@@ -1839,10 +1898,7 @@
       }
     });
 
-    $("logoutBtn").addEventListener("click", () => {
-      Auth().logout();
-      showAuth();
-    });
+    $("logoutBtn").addEventListener("click", () => { Auth().logout(); showLanding(); });
 
     $("roleSwitcher").addEventListener("change", (e) => {
       Auth().loginWithRole(e.target.value);
@@ -1885,8 +1941,11 @@
     applyPrefs();
     bindGlobal();
     renderAuthStatic();
+    // Back to landing from auth
+    const back = $("authBackHome");
+    if (back) back.addEventListener("click", () => showLanding());
     if (Auth().isAuthenticated()) showApp();
-    else showAuth();
+    else showLanding();
   }
 
   document.addEventListener("DOMContentLoaded", init);

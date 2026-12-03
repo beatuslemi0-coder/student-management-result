@@ -1,52 +1,52 @@
-# SMRS Frontend v2.1
+# SMRS Frontend v2.2
 
-Glassmorphic, bilingual (English / Kiswahili), role-based **Student Management & Result System** frontend.
+Glassmorphic, bilingual (English / Kiswahili) **Student Management & Result System** with a public animated landing page.
 
-Pure HTML5 · CSS3 (Custom Properties) · Vanilla JS (ES6+) — no build tools, no frameworks.
+Pure HTML5 · CSS3 · Vanilla JS — no build step.
 
-## Features
+## What’s included
 
-- **7 roles:** Super Admin, School Admin, Head Teacher, Teacher, Accountant, Student, Parent/Guardian
-- **Glassmorphism UI** with soft mesh backgrounds, frosted cards, and ambient shadows
-- **Dark / Light theme** toggle (persisted in `localStorage`)
-- **English / Kiswahili** language switch including bilingual navigation (persisted)
-- **Auth gateway** with email login, school registration, and quick role demo chips
-- **RBAC** — sidebar, pages, and actions filtered by role; 403 glass screen for denied access
-- **localStorage persistence** for demo data, session, and preferences
-- **Workflows:** school approvals, marks pipeline (Teacher → Head Teacher → Publish), attendance, TSh fee payments & balances
+- **Public Landing Page** (default entry)
+  - Sticky glass navbar, typewriter hero, floating preview cards
+  - Scroll-triggered impact counters
+  - Feature pillars + classroom/books imagery
+  - Interactive 7-role showcase with “Try Demo”
+  - 3-step How it Works + enterprise footer
+- **Auth gateway** (Sign in / Register school / Quick role demo)
+- **7 role dashboards** with RBAC menus
+- **Dark / Light** themes + **EN / SW** (persisted)
+- **localStorage** demo data & session
+
+## Flow
+
+1. Open `index.html` → **Landing**
+2. **Sign In / Portal** → Auth screen (`← Back to Home` available)
+3. Login or **Try Demo as [Role]** → Dashboard
+4. **Sign out** → returns to Landing
 
 ## Run
 
-1. Extract `SMRS_FRONTEND`.
-2. Open `index.html` in a modern browser (Chrome / Edge / Firefox) or use VS Code Live Server.
-3. Sign in with any email/password, **or** click a **Quick role demo** chip.
+Extract and open `index.html` in a modern browser (or Live Server).
 
-## Project structure
+## Structure
 
 ```text
 SMRS_FRONTEND/
-├── index.html              # Auth gate + app shell
+├── index.html
 ├── README.md
-├── css/
-│   └── style.css           # Design system, themes, responsive, print
+├── css/style.css
 ├── js/
-│   ├── data.js             # Seed data + localStorage store
-│   ├── auth.js             # Session + 7-role RBAC
-│   ├── workflows.js        # Business actions
-│   └── app.js              # UI renderer, i18n, modals, toasts
+│   ├── data.js
+│   ├── auth.js
+│   ├── workflows.js
+│   ├── landing.js
+│   └── app.js
 └── assets/
-    └── smrs-logo.svg
+    ├── smrs-logo.svg
+    ├── hero-classroom.jpg
+    └── hero-books.jpg
 ```
-
-## Demo data
-
-- Currency: **TSh**
-- Academic year: **2026**
-- Schools: Mwanga Secondary (Mbeya), Bright Future Primary (Dar es Salaam)
-- Pending registrations for Super Admin approval
 
 ## Notes
 
-- Frontend demonstration only — not production authentication.
-- Reset demo data from Settings if needed.
-- Next integration step: connect to a FastAPI (or other) backend with real auth, tenant isolation, and server-side RBAC.
+Frontend demonstration only. Next: connect FastAPI backend with real auth and tenant isolation.

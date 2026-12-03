@@ -14,8 +14,270 @@
 <body>
   <div class="mesh-bg" aria-hidden="true"></div>
 
+
+  <!-- ===================== PUBLIC LANDING ===================== -->
+  <div id="landingView" class="landing-view">
+    <header class="lp-nav glass" id="lpNav">
+      <div class="lp-nav-inner">
+        <a href="#lp-hero" class="lp-brand" data-lp-scroll="lp-hero">
+          <img src="assets/smrs-logo.svg" alt="SMRS" width="36" height="36">
+          <strong>SMRS</strong>
+        </a>
+        <nav class="lp-links" id="lpLinks">
+          <a href="#lp-features" data-lp-scroll="lp-features" data-i18n="lpNavFeatures">Features</a>
+          <a href="#lp-how" data-lp-scroll="lp-how" data-i18n="lpNavHow">How It Works</a>
+          <a href="#lp-roles" data-lp-scroll="lp-roles" data-i18n="lpNavRoles">Roles</a>
+          <a href="#lp-stats" data-lp-scroll="lp-stats" data-i18n="lpNavStats">Stats</a>
+          <a href="#lp-register" data-lp-scroll="lp-register" data-i18n="lpNavRegister">Register School</a>
+        </nav>
+        <div class="lp-nav-actions">
+          <div class="ctrl-group">
+            <button type="button" class="ctrl-btn" data-lang-btn="en">EN</button>
+            <button type="button" class="ctrl-btn" data-lang-btn="sw">SW</button>
+            <button type="button" class="ctrl-btn" data-theme-btn="light">☀</button>
+            <button type="button" class="ctrl-btn" data-theme-btn="dark">☾</button>
+          </div>
+          <button type="button" class="btn btn-ghost" id="lpBtnRegisterNav" data-i18n="lpRegisterSchool">Register School</button>
+          <button type="button" class="btn btn-primary" id="lpBtnSignIn" data-i18n="lpSignInPortal">Sign In / Portal</button>
+          <button type="button" class="btn-icon lp-menu-toggle" id="lpMenuToggle" aria-label="Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="lp-hero" id="lp-hero">
+      <div class="lp-hero-bg" aria-hidden="true">
+        <div class="lp-orb lp-orb-1"></div>
+        <div class="lp-orb lp-orb-2"></div>
+        <div class="lp-orb lp-orb-3"></div>
+        <div class="lp-hero-photo lp-hero-photo-a" style="background-image:url('assets/hero-classroom.jpg')"></div>
+        <div class="lp-hero-photo lp-hero-photo-b" style="background-image:url('assets/hero-books.jpg')"></div>
+      </div>
+      <div class="lp-hero-grid">
+        <div class="lp-hero-copy">
+          <span class="lp-pill" data-i18n="lpPill">Academic Year 2026 • Next-Gen School Cloud</span>
+          <h1 class="lp-headline">
+            <span data-i18n="lpHeadlinePrefix">One platform for</span>
+            <span class="lp-typewriter" id="lpTypewriter" aria-live="polite">Smart Exam Results.</span>
+          </h1>
+          <p class="lp-lead" data-i18n="lpLead">Glassmorphic school operations for Tanzanian institutions — results pipeline, real-time attendance, transparent TSh fees, and seven role-based workspaces in one refined system.</p>
+          <div class="lp-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" id="lpBtnAccess" data-i18n="lpAccessPortal">Access Portal / Login</button>
+            <button type="button" class="btn btn-gold btn-lg" id="lpBtnRegisterHero" data-i18n="lpRegisterYourSchool">Register Your School</button>
+          </div>
+          <div class="lp-trust">
+            <span data-i18n="lpTrust1">Built for multi-school governance</span>
+            <span class="dot">·</span>
+            <span data-i18n="lpTrust2">Offline-ready demo</span>
+            <span class="dot">·</span>
+            <span data-i18n="lpTrust3">EN / SW bilingual</span>
+          </div>
+        </div>
+        <div class="lp-hero-preview" aria-hidden="false">
+          <div class="lp-float-card lp-float-1 glass">
+            <div class="lp-mini-label" data-i18n="lpMiniGradebook">Gradebook snapshot</div>
+            <div class="lp-bars">
+              <div class="lp-bar" style="--h:72%"><span>Math</span></div>
+              <div class="lp-bar" style="--h:88%"><span>Eng</span></div>
+              <div class="lp-bar" style="--h:64%"><span>Kis</span></div>
+              <div class="lp-bar" style="--h:91%"><span>Sci</span></div>
+              <div class="lp-bar" style="--h:78%"><span>Hist</span></div>
+            </div>
+            <div class="lp-mini-meta"><strong>Amina J.</strong><span>Form 3 · 84% avg</span></div>
+          </div>
+          <div class="lp-float-card lp-float-2 glass">
+            <div class="lp-receipt">
+              <div class="lp-receipt-top">
+                <span data-i18n="lpMiniReceipt">Fee receipt</span>
+                <b>TSh 150,000</b>
+              </div>
+              <div class="lp-receipt-row"><span>Tuition · Term 1</span><span class="ok">PAID</span></div>
+              <div class="lp-receipt-row"><span>Mwanga Secondary</span><span>REF-9F2A</span></div>
+            </div>
+          </div>
+          <div class="lp-float-card lp-float-3 glass">
+            <div class="lp-ring-wrap">
+              <svg viewBox="0 0 36 36" class="lp-ring">
+                <path class="lp-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="lp-ring-fg" stroke-dasharray="94, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <div class="lp-ring-label"><b>94%</b><span data-i18n="lpMiniAttend">Present</span></div>
+            </div>
+            <div class="lp-mini-meta"><strong data-i18n="lpMiniClass">Form 2A today</strong><span>28 / 30</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="lp-stats" id="lp-stats">
+      <div class="lp-stats-bar glass">
+        <div class="lp-stat" data-count="150" data-suffix="+">
+          <strong class="lp-count">0</strong>
+          <span data-i18n="lpStatSchools">Partner Schools</span>
+        </div>
+        <div class="lp-stat" data-count="85000" data-suffix="+">
+          <strong class="lp-count">0</strong>
+          <span data-i18n="lpStatStudents">Active Students</span>
+        </div>
+        <div class="lp-stat" data-count="1200000" data-suffix="+" data-format="compact">
+          <strong class="lp-count">0</strong>
+          <span data-i18n="lpStatResults">Results Published</span>
+        </div>
+        <div class="lp-stat" data-count="99.9" data-suffix="%" data-decimals="1">
+          <strong class="lp-count">0</strong>
+          <span data-i18n="lpStatUptime">System Uptime</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="lp-section" id="lp-features">
+      <div class="lp-section-head">
+        <span class="lp-kicker" data-i18n="lpFeaturesKicker">Core system pillars</span>
+        <h2 data-i18n="lpFeaturesTitle">Everything a modern school needs — nothing it doesn’t.</h2>
+        <p data-i18n="lpFeaturesLead">From mark entry to parent alerts, SMRS keeps academic and financial operations in one secure glass workspace.</p>
+      </div>
+      <div class="lp-features-grid">
+        <article class="lp-feature-card glass">
+          <div class="lp-icon">📋</div>
+          <h3 data-i18n="lpFeat1t">Automated Exam Pipeline</h3>
+          <p data-i18n="lpFeat1d">Teachers submit marks, Head Teachers approve or return, School Admins publish — students and parents see only published results.</p>
+        </article>
+        <article class="lp-feature-card glass">
+          <div class="lp-icon">✓</div>
+          <h3 data-i18n="lpFeat2t">Digital Attendance</h3>
+          <p data-i18n="lpFeat2d">Daily class attendance with live status for teachers, and clear history for students and linked parents.</p>
+        </article>
+        <article class="lp-feature-card glass">
+          <div class="lp-icon">💎</div>
+          <h3 data-i18n="lpFeat3t">TSh Fee Engine</h3>
+          <p data-i18n="lpFeat3d">Record payments in Tanzanian Shillings, auto-update balances, and generate clean glassmorphic receipts.</p>
+        </article>
+        <article class="lp-feature-card glass">
+          <div class="lp-icon">🔔</div>
+          <h3 data-i18n="lpFeat4t">Parent & Staff Alerts</h3>
+          <p data-i18n="lpFeat4d">Announcements and portal updates keep guardians and staff aligned without chasing paper notices.</p>
+        </article>
+      </div>
+      <div class="lp-media-strip">
+        <figure class="lp-media-card glass">
+          <img src="assets/hero-classroom.jpg" alt="Classroom ready for learning" loading="lazy">
+          <figcaption data-i18n="lpMediaClass">Classroom operations, digitized</figcaption>
+        </figure>
+        <figure class="lp-media-card glass">
+          <img src="assets/hero-books.jpg" alt="Stack of study books" loading="lazy">
+          <figcaption data-i18n="lpMediaBooks">Academic records that stay organized</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ROLES -->
+    <section class="lp-section lp-roles" id="lp-roles">
+      <div class="lp-section-head">
+        <span class="lp-kicker" data-i18n="lpRolesKicker">Seven workspaces</span>
+        <h2 data-i18n="lpRolesTitle">Role-perfect portals for every stakeholder</h2>
+        <p data-i18n="lpRolesLead">Click a role to preview capabilities, then try the live demo instantly.</p>
+      </div>
+      <div class="lp-role-tabs" id="lpRoleTabs" role="tablist"></div>
+      <div class="lp-role-panel glass" id="lpRolePanel">
+        <div class="lp-role-panel-inner">
+          <div>
+            <span class="lp-role-badge" id="lpRoleBadge">School Admin</span>
+            <h3 id="lpRoleTitle">School operations command center</h3>
+            <p id="lpRoleDesc" class="muted"></p>
+            <ul class="lp-role-list" id="lpRoleList"></ul>
+            <button type="button" class="btn btn-primary" id="lpTryRole" data-i18n="lpTryDemo">Try Demo as School Admin</button>
+          </div>
+          <div class="lp-role-visual" id="lpRoleVisual" aria-hidden="true">
+            <div class="lp-role-chip">RBAC</div>
+            <div class="lp-role-chip">TSh</div>
+            <div class="lp-role-chip">2026</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="lp-section" id="lp-how">
+      <div class="lp-section-head">
+        <span class="lp-kicker" data-i18n="lpHowKicker">How it works</span>
+        <h2 data-i18n="lpHowTitle">From registration to full school cloud in three steps</h2>
+      </div>
+      <ol class="lp-timeline">
+        <li class="lp-step glass">
+          <span class="lp-step-num">01</span>
+          <h3 data-i18n="lpStep1t">School Registers Online</h3>
+          <p data-i18n="lpStep1d">Submit school profile, region, and contact details through the public registration form.</p>
+        </li>
+        <li class="lp-step glass">
+          <span class="lp-step-num">02</span>
+          <h3 data-i18n="lpStep2t">Super Admin Approves & Sets Up</h3>
+          <p data-i18n="lpStep2d">Platform governance reviews the request, activates the school, and prepares the tenant workspace.</p>
+        </li>
+        <li class="lp-step glass">
+          <span class="lp-step-num">03</span>
+          <h3 data-i18n="lpStep3t">Teachers, Students & Parents Connect</h3>
+          <p data-i18n="lpStep3d">Staff enter marks and attendance; families follow results, fees, and announcements in their portals.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- REGISTER CTA -->
+    <section class="lp-section lp-cta-band" id="lp-register">
+      <div class="lp-cta-card glass-strong">
+        <div>
+          <h2 data-i18n="lpCtaTitle">Ready to modernize your school?</h2>
+          <p data-i18n="lpCtaLead">Register your institution for Super Admin review, or explore any of the seven role demos right now.</p>
+        </div>
+        <div class="lp-cta-row">
+          <button type="button" class="btn btn-gold btn-lg" id="lpBtnRegisterCta" data-i18n="lpRegisterYourSchool">Register Your School</button>
+          <button type="button" class="btn btn-primary btn-lg" id="lpBtnPortalCta" data-i18n="lpAccessPortal">Access Portal / Login</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="lp-footer">
+      <div class="lp-footer-grid">
+        <div>
+          <div class="lp-brand lp-footer-brand">
+            <img src="assets/smrs-logo.svg" alt="" width="32" height="32">
+            <strong>SMRS</strong>
+          </div>
+          <p class="muted" data-i18n="lpFooterTag">Student Management & Result System — refined school cloud for Tanzania.</p>
+          <div class="lp-status">
+            <i class="lp-status-dot"></i>
+            <span data-i18n="lpStatusOk">All Systems Operational</span>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n="lpFooterProduct">Product</h4>
+          <a href="#lp-features" data-lp-scroll="lp-features" data-i18n="lpNavFeatures">Features</a>
+          <a href="#lp-roles" data-lp-scroll="lp-roles" data-i18n="lpNavRoles">Roles</a>
+          <a href="#lp-how" data-lp-scroll="lp-how" data-i18n="lpNavHow">How It Works</a>
+        </div>
+        <div>
+          <h4 data-i18n="lpFooterAccess">Access</h4>
+          <button type="button" class="linkish" id="lpFooterSignIn" data-i18n="lpSignInPortal">Sign In / Portal</button>
+          <button type="button" class="linkish" id="lpFooterRegister" data-i18n="lpRegisterSchool">Register School</button>
+        </div>
+        <div>
+          <h4 data-i18n="lpFooterContact">Contact</h4>
+          <span>support@smrs.example</span>
+          <span>+255 700 000 000</span>
+          <span>Dar es Salaam · Mbeya</span>
+        </div>
+      </div>
+      <div class="lp-footer-bottom">
+        <span>© <span id="lpYear">2026</span> SMRS</span>
+        <span data-i18n="lpFooterRights">Prototype for demonstration. Not production authentication.</span>
+      </div>
+    </footer>
+  </div>
+
   <!-- ===================== AUTH GATE ===================== -->
-  <div id="authView">
+  <div id="authView" class="hidden">
     <div class="auth-shell glass-strong">
       <aside class="auth-brand">
         <div class="auth-brand-top">
@@ -51,6 +313,7 @@
 
       <section class="auth-panel">
         <div class="auth-toolbar">
+          <button type="button" class="btn btn-ghost btn-sm" id="authBackHome">← <span data-i18n="lpBackHome">Back to Home</span></button>
           <div class="auth-tabs">
             <button type="button" class="auth-tab active" id="tabSignIn">Sign in</button>
             <button type="button" class="auth-tab" id="tabRegister">Register school</button>
@@ -219,6 +482,7 @@
   <script src="js/data.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/workflows.js"></script>
+  <script src="js/landing.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
