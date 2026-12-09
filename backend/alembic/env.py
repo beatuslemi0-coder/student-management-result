@@ -10,7 +10,7 @@ from app.db.database import Base
 
 # Import application settings
 from app.core.config import settings
-from app.models import School, SchoolType, SchoolStatus, User, UserRole
+from app.models import School, SchoolType, SchoolStatus, User, UserRole, ParentStudent
 
 
 # Alembic configuration
