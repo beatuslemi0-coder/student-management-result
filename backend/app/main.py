@@ -3,6 +3,12 @@ from fastapi import FastAPI
 from app.api.v1.endpoints.auth import router as auth_router
 from app.api.v1.endpoints.super_admin import router as super_admin_router
 from app.api.v1.endpoints.school_admin import router as school_admin_router
+from app.api.v1.endpoints.parent import router as parent_router
+from app.api.v1.endpoints.teacher_assignment import router as teacher_assignment_router
+from app.api.v1.endpoints.school_class import router as school_class_router
+from app.api.v1.endpoints.subject import router as subject_router
+from app.api.v1.endpoints.academic_year import router as academic_year_router
+from app.api.v1.endpoints.student_enrollment import router as student_enrollment_router
 
 
 app = FastAPI(
@@ -29,6 +35,37 @@ app.include_router(
     school_admin_router,
     prefix="/api/v1"
 )
+
+# Parent Dashboard Router
+app.include_router(
+    parent_router,
+    prefix="/api/v1"
+)
+
+# Teacher Assignment Router
+app.include_router(
+    teacher_assignment_router,
+    prefix="/api/v1"
+)
+
+app.include_router(
+    school_class_router,
+    prefix="/api/v1"
+)
+
+# Subject Management Router
+app.include_router(
+    subject_router,
+    prefix="/api/v1"
+)
+
+# Academic Year Management Router
+app.include_router(
+    academic_year_router,
+    prefix="/api/v1"
+)
+
+app.include_router(student_enrollment_router, prefix="/api/v1")
 
 
 @app.get("/")
