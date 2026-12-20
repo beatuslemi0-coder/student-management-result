@@ -50,6 +50,8 @@ class StudentResultResponse(BaseModel):
     marks_obtained: Decimal
 
     remarks: Optional[str]
+    
+    review_comment: Optional[str]
 
     status: ResultStatus
 

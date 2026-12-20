@@ -9,7 +9,9 @@ from app.api.v1.endpoints.school_class import router as school_class_router
 from app.api.v1.endpoints.subject import router as subject_router
 from app.api.v1.endpoints.academic_year import router as academic_year_router
 from app.api.v1.endpoints.student_enrollment import router as student_enrollment_router
-
+from app.api.v1.endpoints.exam import router as exam_router
+from app.api.v1.endpoints.exam_subject import router as exam_subject_router
+from app.api.v1.endpoints.student_result import router as student_result_router
 
 app = FastAPI(
     title="SMRS API",
@@ -66,6 +68,21 @@ app.include_router(
 )
 
 app.include_router(student_enrollment_router, prefix="/api/v1")
+
+# Exam Management Router
+app.include_router(
+    exam_router,
+    prefix="/api/v1"
+)
+
+# Exam Subject Management Router
+app.include_router(exam_subject_router, prefix="/api/v1")
+
+# Student Results Management Router
+app.include_router(
+    student_result_router,
+    prefix="/api/v1"
+)
 
 
 @app.get("/")

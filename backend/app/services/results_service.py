@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
@@ -41,10 +42,38 @@ from app.schemas.grading_scale import (
 from app.models.result_publication import ResultPublication
 from app.schemas.result_publication import ResultPublicationCreate
 from app.models.exam import ExamStatus
+from app.models.teacher_assignment import TeacherAssignment
 
 
+# =====================================================
+# VALIDATE TEACHER ASSIGNMENT FOR RESULT ENTRY
+# =====================================================
 
+def validate_teacher_result_assignment(
+    db: Session,
+    teacher_id: int,
+    school_id: int,
+    class_id: int,
+    subject_id: int,
+    academic_year_id: int
+):
+    # Tafuta assignment ya mwalimu
+    assignment = db.query(TeacherAssignment).filter(
+        TeacherAssignment.teacher_id == teacher_id,
+        TeacherAssignment.school_id == school_id,
+        TeacherAssignment.class_id == class_id,
+        TeacherAssignment.subject_id == subject_id,
+        TeacherAssignment.academic_year_id == academic_year_id,
+        TeacherAssignment.is_active.is_(True)
+    ).first()
 
+    # Zuia mwalimu asiye na assignment husika
+    if not assignment:
+        raise ValueError(
+            "You are not assigned to teach this subject in this class and academic year."
+        )
+
+    return assignment
 
 
 # Kuhakikisha shule ipo na imeidhinishwa
@@ -798,6 +827,7 @@ def create_exam(
 
 
 def get_exams(db: Session, school_id: int):
+    validate_approved_school(db, school_id)
     return db.query(Exam).filter(
         Exam.school_id == school_id
     ).order_by(Exam.start_date.desc()).all()
@@ -808,6 +838,7 @@ def get_exam_by_id(
     exam_id: int,
     school_id: int
 ):
+    validate_approved_school(db, school_id)
     exam = db.query(Exam).filter(
         Exam.id == exam_id,
         Exam.school_id == school_id
@@ -889,6 +920,7 @@ def update_exam(
 
 def create_exam_subject(
     db: Session,
+    exam_id: int,
     school_id: int,
     exam_subject_data: ExamSubjectCreate
 ):
@@ -897,7 +929,7 @@ def create_exam_subject(
 
     # Hakikisha mtihani upo kwenye shule husika
     exam = db.query(Exam).filter(
-        Exam.id == exam_subject_data.exam_id,
+        Exam.id == exam_id,
         Exam.school_id == school_id
     ).first()
 
@@ -933,7 +965,7 @@ def create_exam_subject(
 
     # Angalia kama somo tayari limeongezwa kwenye mtihani
     existing_exam_subject = db.query(ExamSubject).filter(
-        ExamSubject.exam_id == exam_subject_data.exam_id,
+        ExamSubject.exam_id == exam_id,
         ExamSubject.subject_id == exam_subject_data.subject_id
     ).first()
 
@@ -942,7 +974,7 @@ def create_exam_subject(
 
     # Tengeneza exam subject
     new_exam_subject = ExamSubject(
-        exam_id=exam_subject_data.exam_id,
+        exam_id=exam_id,
         subject_id=exam_subject_data.subject_id,
         maximum_marks=exam_subject_data.maximum_marks
     )
@@ -953,10 +985,10 @@ def create_exam_subject(
         db.commit()
         db.refresh(new_exam_subject)
         return new_exam_subject
+
     except IntegrityError:
         db.rollback()
         raise ValueError("Unable to add subject to exam.")
-
 
 def get_exam_subjects(db: Session, exam_id: int, school_id: int):
     # Hakikisha mtihani ni wa shule husika
@@ -1051,6 +1083,16 @@ def create_student_result(
 
     if exam.status == "PUBLISHED":
         raise ValueError("Cannot enter results for a published exam.")
+    
+    # Hakikisha mwalimu amepangiwa somo na darasa la mtihani
+    validate_teacher_result_assignment(
+        db=db,
+        teacher_id=entered_by,
+        school_id=school_id,
+        class_id=exam.class_id,
+        subject_id=exam_subject.subject_id,
+        academic_year_id=exam.academic_year_id
+    )
 
     # Hakikisha enrollment ipo kwenye shule husika
     enrollment = db.query(StudentEnrollment).filter(
@@ -1180,6 +1222,177 @@ def update_student_result(
     except IntegrityError:
         db.rollback()
         raise ValueError("Unable to update student result.")
+    
+# =====================================================
+# SUBMIT STUDENT RESULT
+# =====================================================
+
+def submit_student_result(
+    db: Session,
+    result_id: int,
+    school_id: int,
+    teacher_id: int
+):
+    # Tafuta matokeo ya mwanafunzi
+    result = get_student_result_by_id(
+        db=db,
+        result_id=result_id,
+        school_id=school_id
+    )
+
+    # Hakikisha mwalimu ndiye aliyeingiza matokeo
+    if result.entered_by != teacher_id:
+        raise ValueError(
+            "You can only submit results entered by you."
+        )
+
+    # Hakikisha matokeo yako kwenye DRAFT
+    if result.status != ResultStatus.DRAFT:
+        raise ValueError(
+            "Only DRAFT results can be submitted."
+        )
+
+    # Badilisha status kuwa SUBMITTED
+    result.status = ResultStatus.SUBMITTED
+
+    try:
+        db.commit()
+        db.refresh(result)
+
+        return result
+
+    except IntegrityError:
+        db.rollback()
+
+        raise ValueError(
+            "Unable to submit student result."
+        )
+     
+ # =====================================================
+# APPROVE INDIVIDUAL STUDENT RESULT
+# =====================================================
+
+def approve_student_result(
+    db: Session,
+    result_id: int,
+    school_id: int,
+    head_teacher_id: int
+):
+    # Tafuta matokeo ndani ya shule husika
+    result = get_student_result_by_id(
+        db=db,
+        result_id=result_id,
+        school_id=school_id
+    )
+
+    # Hakikisha matokeo yamewasilishwa na Teacher
+    if result.status != ResultStatus.SUBMITTED:
+        raise ValueError(
+            "Only SUBMITTED results can be approved."
+        )
+
+    # Hakikisha reviewer ni Head Teacher wa shule hiyo
+    head_teacher = db.query(User).filter(
+        User.id == head_teacher_id,
+        User.school_id == school_id,
+        User.role == UserRole.HEAD_TEACHER,
+        User.is_active.is_(True)
+    ).first()
+
+    if not head_teacher:
+        raise ValueError(
+            "Invalid Head Teacher for this school."
+        )
+
+    # Idhinisha matokeo
+    result.status = ResultStatus.APPROVED
+
+    # Hifadhi taarifa za Head Teacher aliyekagua
+    result.reviewed_by = head_teacher_id
+    result.reviewed_at = datetime.now(timezone.utc)
+
+    # Ondoa maoni ya rejection yaliyopita
+    result.review_comment = None
+
+    try:
+        db.commit()
+        db.refresh(result)
+
+        return result
+
+    except IntegrityError:
+        db.rollback()
+
+        raise ValueError(
+            "Unable to approve student result."
+        ) 
+        
+# =====================================================
+# REJECT INDIVIDUAL STUDENT RESULT
+# =====================================================
+
+def reject_student_result(
+    db: Session,
+    result_id: int,
+    school_id: int,
+    head_teacher_id: int,
+    review_comment: str
+):
+    # Hakikisha sababu ya rejection haiko tupu
+    if not review_comment or not review_comment.strip():
+        raise ValueError(
+            "Rejection reason is required."
+        )
+
+    # Tafuta matokeo ndani ya shule husika
+    result = get_student_result_by_id(
+        db=db,
+        result_id=result_id,
+        school_id=school_id
+    )
+
+    # Hakikisha matokeo yamewasilishwa na Teacher
+    if result.status != ResultStatus.SUBMITTED:
+        raise ValueError(
+            "Only SUBMITTED results can be rejected."
+        )
+
+    # Hakikisha reviewer ni Head Teacher wa shule hiyo
+    head_teacher = db.query(User).filter(
+        User.id == head_teacher_id,
+        User.school_id == school_id,
+        User.role == UserRole.HEAD_TEACHER,
+        User.is_active.is_(True)
+    ).first()
+
+    if not head_teacher:
+        raise ValueError(
+            "Invalid Head Teacher for this school."
+        )
+
+    # Kataa matokeo
+    result.status = ResultStatus.REJECTED
+
+    # Hifadhi taarifa za Head Teacher
+    result.reviewed_by = head_teacher_id
+    result.reviewed_at = datetime.now(timezone.utc)
+
+    # Hifadhi sababu ya rejection
+    result.review_comment = review_comment.strip()
+
+    try:
+        db.commit()
+        db.refresh(result)
+
+        return result
+
+    except IntegrityError:
+        db.rollback()
+
+        raise ValueError(
+            "Unable to reject student result."
+        )
+      
     
 # ==========================================
 # GRADING SCALE SERVICES

@@ -63,6 +63,8 @@ class StudentResult(Base):
 
     # Maoni kuhusu matokeo
     remarks = Column(Text, nullable=True)
+    
+    review_comment = Column(Text, nullable=True)
 
     # Hali ya matokeo
     status = Column(

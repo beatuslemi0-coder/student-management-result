@@ -81,3 +81,24 @@ def get_current_super_admin(
         )
 
     return current_user
+
+# =====================================================
+# HAKIKISHA MTUMIAJI NI HEAD TEACHER
+# =====================================================
+
+def get_current_head_teacher(
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.role != UserRole.HEAD_TEACHER:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only HEAD_TEACHER can access this resource."
+        )
+
+    if current_user.school_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Head Teacher is not linked to a school."
+        )
+
+    return current_user
